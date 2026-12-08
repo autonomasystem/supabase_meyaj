@@ -8,6 +8,9 @@ Variables en Environment: `GOTRUE_EXTERNAL_GOOGLE_ENABLED=true`, `GOTRUE_EXTERNA
 `GOTRUE_EXTERNAL_GOOGLE_SECRET`. La dirección de regreso que se registra en Google Cloud es
 `<API_EXTERNAL_URL>/auth/v1/callback`.
 
+La base (`db`) también está en la red `easypanel` con el alias `meyaj-demo-db`: la app de meyaj (servicio App)
+se conecta con `DATABASE_URL=postgres://postgres:<POSTGRES_PASSWORD>@meyaj-demo-db:5432/postgres`.
+
 ---
 
 # Supabase Docker

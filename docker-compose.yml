@@ -361,6 +361,13 @@ services:
   db:
     image: supabase/postgres:15.8.1.060
     restart: unless-stopped
+    # Agregado por Autónoma System: la base también entra a la red "easypanel" para que la app de meyaj
+    # (servicio App de Easypanel, en otra red) la alcance como meyaj-demo-db:5432. No se publica ningún puerto.
+    networks:
+      default:
+      easypanel:
+        aliases:
+          - meyaj-demo-db
     volumes:
       - ./volumes/db/realtime.sql:/docker-entrypoint-initdb.d/migrations/99-realtime.sql:Z
       # Must be superuser to create event trigger
@@ -483,3 +490,7 @@ services:
 
 volumes:
   db-config:
+
+networks:
+  easypanel:
+    external: true
